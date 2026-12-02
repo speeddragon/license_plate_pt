@@ -92,6 +92,12 @@ defmodule LicensePlatePTTest do
 
       assert is_nil(license_plate)
     end
+
+    test "With hiffen, valid format but invalid license plate" do
+      license_plate = @subject.extract("A matrícula AA-00-AA pertecente ao meu veículo")
+
+      assert is_nil(license_plate)
+    end
   end
 
   describe "to_string" do

@@ -198,7 +198,13 @@ defmodule LicensePlatePT do
           nil
       end
 
-    choose_license_plate(license_plate, license_plate_without_hiffen)
+    license_plate = choose_license_plate(license_plate, license_plate_without_hiffen)
+
+    if (not match and valid?(license_plate)) or (match and valid_partial?(license_plate)) do
+      license_plate
+    else
+      nil
+    end
   end
 
   defp choose_license_plate(license_plate, _) when not is_nil(license_plate),
